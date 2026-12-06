@@ -10,16 +10,21 @@ def tasks_list():
     return render_template('index.html', tasks=tasks)
 
 
+
 @app.route('/task', methods=['POST'])
 def add_task():
     content = request.form['content']
+    priority = request.form.get('priority', 'Medium')
+
     if not content:
         flash('Please enter text for your task')
         return redirect('/')
-    task = Task(content)
+
+    task = Task(content, priority)
     db.session.add(task)
     db.session.commit()
     return redirect('/')
+
 
 
 @app.route('/toggle', methods=['POST'])

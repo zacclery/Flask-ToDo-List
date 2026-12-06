@@ -18,14 +18,26 @@
   {% endif %}
 {% endwith %}
 
+
 <form action="/task" method="post" class="task-form">
   <label class="sr-only" for="new-task">Add a new task</label>
-  <input type="text" id="new-task" name="content" placeholder="What needs to be done?" autocomplete="off" required>
+
+  <input type="text" id="new-task" name="content"
+         placeholder="What needs to be done?"
+         autocomplete="off" required>
+
+  <select name="priority" aria-label="Select task priority">
+    <option value="High">High</option>
+    <option value="Medium" selected>Medium</option>
+    <option value="Low">Low</option>
+  </select>
+
   <button type="submit" aria-label="Add task">
     <span aria-hidden="true">+</span>
     <span>Add task</span>
   </button>
 </form>
+
 
 <section class="task-card" aria-label="Task list">
   {% if tasks %}
